@@ -706,7 +706,7 @@ $ pnpm run dev
 
 </details>
 
-Copyright © 2025 [IuaiHub][profile-link]. <br />
+Copyright © 2026 [IuaiHub][profile-link]. <br />
 This project is [Apache 2.0](./LICENSE) licensed.
 
 <!-- LINK GROUP -->
