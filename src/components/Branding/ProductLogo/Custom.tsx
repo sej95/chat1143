@@ -74,16 +74,12 @@ const CustomLogo = memo<LobeChatProps>(({ extra, size = 32, className, style, ty
   switch (type) {
     case '3d':
     case 'flat': {
-      logoComponent = BRANDING_LOGO_URL
-        ? <CustomImageLogo size={size} style={style} {...rest} />
-        : <CustomTextLogo size={size} style={style} {...rest} />;
+      logoComponent = <CustomImageLogo size={size} style={style} {...rest} />;
       break;
     }
     case 'mono': {
-      logoComponent = BRANDING_LOGO_URL ? (
+      logoComponent = (
         <CustomImageLogo size={size} style={{ filter: 'grayscale(100%)', ...style }} {...rest} />
-      ) : (
-        <CustomTextLogo size={size} style={{ opacity: 0.6, ...style }} {...rest} />
       );
       break;
     }
@@ -94,8 +90,8 @@ const CustomLogo = memo<LobeChatProps>(({ extra, size = 32, className, style, ty
     case 'combine': {
       logoComponent = (
         <>
-          {BRANDING_LOGO_URL && <CustomImageLogo size={size} />}
-          <CustomTextLogo size={size} style={{ marginLeft: BRANDING_LOGO_URL ? Math.round(size / 4) : 0 }} />
+          <CustomImageLogo size={size} />
+          <CustomTextLogo size={size} style={{ marginLeft: Math.round(size / 4) }} />
         </>
       );
 
@@ -109,9 +105,7 @@ const CustomLogo = memo<LobeChatProps>(({ extra, size = 32, className, style, ty
       break;
     }
     default: {
-      logoComponent = BRANDING_LOGO_URL
-        ? <CustomImageLogo size={size} style={style} {...rest} />
-        : <CustomTextLogo size={size} style={style} {...rest} />;
+      logoComponent = <CustomImageLogo size={size} style={style} {...rest} />;
       break;
     }
   }
