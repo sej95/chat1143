@@ -36,9 +36,9 @@ const FailedPage = memo(() => {
           status="error"
           subTitle={
             <Flexbox gap={8}>
-              {t('error.desc', {
+              <span>{t('error.desc', {
                 reason: t(`error.reason.${reason}` as any, { defaultValue: reason }),
-              })}
+              })}</span>
 
               {!!errorMessage && <Highlighter language={'log'}>{errorMessage}</Highlighter>}
             </Flexbox>
