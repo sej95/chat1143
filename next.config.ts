@@ -277,6 +277,14 @@ const nextConfig: NextConfig = {
   },
 
   webpack(config) {
+    // Disable webpack filesystem cache on Vercel:
+    // PackFileCacheStrategy tries to serialize large string blobs (128-192 KiB)
+    // to a network-mounted filesystem, causing the build to hang indefinitely.
+    // Without cache, webpack recompiles from scratch — faster than a stalled build.
+    if (process.env.VERCEL) {
+      config.cache = false;
+    }
+
     config.experiments = {
       asyncWebAssembly: true,
       layers: true,
