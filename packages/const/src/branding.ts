@@ -5,7 +5,7 @@
 export const LOBE_CHAT_CLOUD = 'IuaiChat Cloud';
 
 export const BRANDING_NAME = 'IuaiChat';
-export const BRANDING_LOGO_URL = '';
+export const BRANDING_LOGO_URL = '/icons/icon-192x192-sider.png';
 
 export const ORG_NAME = 'IuaiHub';
 
