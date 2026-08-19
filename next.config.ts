@@ -24,6 +24,15 @@ const assetPrefix = process.env.NEXT_PUBLIC_ASSET_PREFIX;
 const nextConfig: NextConfig = {
   ...(isStandaloneMode ? standaloneConfig : {}),
   assetPrefix,
+    images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'github.com',
+        pathname: '/user-attachments/**',
+      },
+    ],
+  },
   compiler: {
     emotion: true,
   },
