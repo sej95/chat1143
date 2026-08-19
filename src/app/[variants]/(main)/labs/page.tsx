@@ -46,7 +46,7 @@ const LabsPage = memo(() => {
   const labItems: LabItem[] = [
     {
       checked: inputMarkdownRender,
-      cover: '/icons/icon-192x192-sider.png',//'https://github.com/user-attachments/assets/0527a966-3d95-46b4-b880-c0f3fca18f02',
+      cover: 'https://github.com/user-attachments/assets/0527a966-3d95-46b4-b880-c0f3fca18f02',//'/icons/icon-192x192-sider.png',
       desc: t('features.inputMarkdown.desc'),
       key: 'inputMarkdown',
       onChange: onToggleMarkdown,
