@@ -69,6 +69,7 @@ class DiscoverService {
   // ============================== MCP Market ==============================
 
   getMcpCategories = async (params: CategoryListQuery = {}): Promise<CategoryItem[]> => {
+    await this.injectMPToken();
     const locale = globalHelpers.getCurrentLanguage();
     return lambdaClient.market.getMcpCategories.query({
       ...params,
@@ -81,6 +82,7 @@ class DiscoverService {
     locale?: string;
     version?: string;
   }): Promise<DiscoverMcpDetail> => {
+    await this.injectMPToken();
     const locale = globalHelpers.getCurrentLanguage();
     return lambdaClient.market.getMcpDetail.query({
       ...params,
@@ -89,6 +91,7 @@ class DiscoverService {
   };
 
   getMcpList = async (params: McpQueryParams = {}): Promise<McpListResponse> => {
+    await this.injectMPToken();
     const locale = globalHelpers.getCurrentLanguage();
     return lambdaClient.market.getMcpList.query({
       ...params,
@@ -112,6 +115,7 @@ class DiscoverService {
   };
 
   getMcpManifest = async (params: { identifier: string; locale?: string; version?: string }) => {
+    await this.injectMPToken();
     const locale = globalHelpers.getCurrentLanguage();
     return lambdaClient.market.getMcpManifest.query({
       ...params,
@@ -123,6 +127,7 @@ class DiscoverService {
     identifier: string,
     options: { install?: boolean } = {},
   ): Promise<PluginManifest> => {
+    await this.injectMPToken();
     const locale = globalHelpers.getCurrentLanguage();
 
     return lambdaClient.market.getMcpManifest.query({
